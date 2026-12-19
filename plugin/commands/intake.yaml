@@ -1,0 +1,28 @@
+command: "intake"
+phase: intake
+path: plugin/commands/intake.md
+description: docs/workflow/intake.md
+inputs:
+  - name: area
+    type: string
+    required: false
+    description: One area to read, one of models, retrieval, agents, safety or evals-ops. Without it, all five run.
+outputs:
+  - name: system-description
+    type: document
+    path: ai/system-description.md
+    description: Cited description of the system, with unverified statements marked
+  - name: observations
+    type: file
+    path: ai/observations.md
+    description: Observations sorted as defect, intended, debt or open question, with severity for defects
+  - name: assumptions
+    type: file
+    path: ai/assumptions.md
+    description: Assumption ledger started from what the code depends on
+requires: []
+status: existing
+argument-hint: "[area]"
+repeat: true
+unattended: true
+adapter-operations: []

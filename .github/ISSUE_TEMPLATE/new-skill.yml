@@ -1,0 +1,83 @@
+name: New Skill
+description: Propose a new skill for the ai-systems-engineer-skills project
+title: "[SKILL] "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: skill_name
+    attributes:
+      label: Skill Name
+      description: Use lowercase with hyphens (e.g., multimodal-systems-engineer)
+      placeholder: skill-name
+    validations:
+      required: true
+
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Skill Domain
+      description: Which domain does this skill belong to?
+      options:
+        - Architecture
+        - Workflow
+        - LLM Apps
+        - Retrieval
+        - Agents
+        - Evaluation
+        - Models
+        - Platform
+        - Observability
+        - Safety
+    validations:
+      required: true
+
+  - type: textarea
+    id: overview
+    attributes:
+      label: Overview
+      description: Brief description of the skill's purpose and who uses it
+      placeholder: "Expert [role] for [decision area]. Target audience: [who uses this skill]."
+    validations:
+      required: true
+
+  - type: input
+    id: trigger_conditions
+    attributes:
+      label: Trigger Conditions
+      description: When should this skill be invoked? (for the "Use when..." part of the description)
+      placeholder: "choosing a model, sizing a test set, or reviewing an agent"
+    validations:
+      required: true
+
+  - type: textarea
+    id: decision
+    attributes:
+      label: The decision it helps with
+      description: What does the engineer have to decide, and what evidence changes the decision?
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Reference Files
+      description: List the reference files you expect, one topic per file
+      placeholder: |
+        - references/topic-one.md
+        - references/topic-two.md
+
+  - type: textarea
+    id: related
+    attributes:
+      label: Related Skills
+      description: Existing skills this one works with (links must go both ways)
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I read CLAUDE.md and the skill follows the authorship standards
+          required: true
+        - label: Numbers I plan to put in references can be shown to come from a source or a worked calculation
+          required: true

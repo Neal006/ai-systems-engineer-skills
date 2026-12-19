@@ -1,0 +1,46 @@
+---
+title: AI Systems Engineer Skills
+description: 18 skills for Claude Code that take an AI system from a written claim to a measured, shippable result, plus a workflow of 9 commands
+template: splash
+hero:
+  tagline: Measure first. Build second. Ship with evidence.
+  actions:
+    - text: Get Started
+      link: /ai-systems-engineer-skills/docs/getting-started/
+      icon: right-arrow
+      variant: primary
+    - text: Browse Skills
+      link: /ai-systems-engineer-skills/docs/skills-guide/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid stagger>
+  <Card title="18 Skills" icon="puzzle">
+    Specialized skills in 10 domains: scoping, architecture, data, evaluation, retrieval, agents,
+    serving, security, release and operations.
+  </Card>
+  <Card title="9 Workflows" icon="rocket">
+    Workflow commands from intake through scope, design, evals, build, review, red team, ship check
+    and incident response.
+  </Card>
+  <Card title="56 References" icon="open-book">
+    Deep-dive reference files, loaded only when the work needs them.
+  </Card>
+  <Card title="Evidence First" icon="magnifier">
+    Every claim cites a file, a run or a trace. A change ships only when the eval shows it helps.
+  </Card>
+</CardGrid>
+
+## Quick Install
+
+```bash
+/plugin marketplace add Neal006/ai-systems-engineer-skills
+```
+
+```bash
+/plugin install ai-systems-engineer@ai-systems-skills
+```
+
+See the [Getting Started guide](/ai-systems-engineer-skills/docs/getting-started/) for all installation methods and first steps.

@@ -1,0 +1,38 @@
+{
+  "name": "ai-systems-skills",
+  "owner": {
+    "name": "Neal006",
+    "url": "https://github.com/Neal006"
+  },
+  "metadata": {
+    "description": "Claude Code plugin marketplace for AI Systems Engineering skills",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "ai-systems-engineer",
+      "source": "./plugin",
+      "description": "18 skills, 7 agents and 9 workflow commands for building, evaluating, securing, releasing and operating AI systems.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Neal006",
+        "email": "Neal006@users.noreply.github.com",
+        "url": "https://github.com/Neal006"
+      },
+      "license": "MIT",
+      "category": "development",
+      "homepage": "https://github.com/Neal006/ai-systems-engineer-skills",
+      "repository": "https://github.com/Neal006/ai-systems-engineer-skills",
+      "keywords": [
+        "ai-engineering",
+        "llm",
+        "rag",
+        "agents",
+        "mcp",
+        "evals",
+        "security",
+        "llmops"
+      ]
+    }
+  ]
+}

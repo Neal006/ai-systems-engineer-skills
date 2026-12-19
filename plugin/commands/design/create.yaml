@@ -1,0 +1,20 @@
+command: "design:create"
+phase: design
+path: plugin/commands/design/create.md
+description: docs/workflow/design-create.md
+inputs:
+  - name: change-id
+    type: string
+    required: true
+    description: Change id from the scope phase, for example C-001
+outputs:
+  - name: design
+    type: document
+    path: ai/changes/<id>/design.md
+    description: Design with pattern choice, architecture, failure modes, budgets, security notes, rollout class and decision records
+requires: []
+status: existing
+argument-hint: "<change-id>"
+repeat: true
+unattended: false
+adapter-operations: []

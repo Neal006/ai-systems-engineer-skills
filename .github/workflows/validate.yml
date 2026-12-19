@@ -1,0 +1,45 @@
+name: Validate Skills
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Skills & Docs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install skill-linter and pytest
+        run: pip install skill-linter==0.5.1 pytest
+
+      - name: Check skills, commands and the shipped plugin tree
+        run: skill-linter release
+
+      - name: Check stamped counts and versions
+        run: skill-linter stamp --check
+
+      - name: Test the plugin tree
+        run: bash scripts/test-plugin-tree.sh
+
+      - name: Test that the docs match the commands
+        run: bash scripts/test-command-docs.sh
+
+      - name: Test that the doc links resolve
+        run: bash scripts/test-doc-links.sh
+
+      - name: Run the plugin checks on the shipped tree
+        run: python3 plugin/runtime/aisecheck.py check --path plugin --fail-on error
+
+      - name: Test the script
+        run: python3 -m pytest tests -q

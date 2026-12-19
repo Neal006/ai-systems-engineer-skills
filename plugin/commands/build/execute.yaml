@@ -1,0 +1,24 @@
+command: "build:execute"
+phase: build
+path: plugin/commands/build/execute.md
+description: docs/workflow/build-execute.md
+inputs:
+  - name: change-id
+    type: string
+    required: true
+    description: Change id with an approved design and a recorded baseline
+outputs:
+  - name: build-log
+    type: file
+    path: ai/changes/<id>/build/log.md
+    description: Iterations with baseline versus candidate results, guardrails, budgets and deviations
+  - name: candidate-results
+    type: directory
+    path: ai/changes/<id>/results/
+    description: Candidate result files with intervals and slices
+requires: []
+status: existing
+argument-hint: "<change-id>"
+repeat: true
+unattended: true
+adapter-operations: []

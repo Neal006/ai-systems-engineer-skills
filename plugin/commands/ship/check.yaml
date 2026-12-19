@@ -1,0 +1,24 @@
+command: "ship:check"
+phase: ship
+path: plugin/commands/ship/check.md
+description: docs/workflow/ship-check.md
+inputs:
+  - name: change-id
+    type: string
+    required: true
+    description: Change id with review results
+outputs:
+  - name: readiness-review
+    type: document
+    path: ai/changes/<id>/ship/readiness.md
+    description: Readiness review with evidence per row, open findings and a recommendation
+  - name: system-card
+    type: document
+    path: ai/system-card.md
+    description: System card updated for the release
+requires: []
+status: existing
+argument-hint: "<change-id>"
+repeat: true
+unattended: false
+adapter-operations: []

@@ -1,0 +1,52 @@
+name: Bug Report
+description: Report a wrong instruction, a broken command or a script bug
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [CONTRIBUTING.md](https://github.com/Neal006/ai-systems-engineer-skills/blob/main/CONTRIBUTING.md) first.
+        Open one issue per problem and list every file it touches.
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue Type
+      description: What type of issue is this?
+      options:
+        - bug
+        - wrong or outdated guidance
+        - documentation
+        - maintenance
+        - enhancement
+    validations:
+      required: true
+
+  - type: textarea
+    id: overview
+    attributes:
+      label: Overview
+      description: What is wrong, and where? Name the skill, command, reference file or script.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: What did you see, and what did you expect? Paste the command, the output or the passage.
+
+  - type: textarea
+    id: files
+    attributes:
+      label: Files Affected
+      placeholder: |
+        - plugin/skills/eval-engineer/references/eval-design.md
+        - plugin/runtime/aisecheck.py
+
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      placeholder: 0.1.0

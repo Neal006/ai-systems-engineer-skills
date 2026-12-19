@@ -1,0 +1,61 @@
+{
+  "name": "ai-systems-engineer",
+  "version": "0.1.0",
+  "description": "Skills, agents and workflow commands for AI Systems Engineers: 18 skills across architecture, LLM apps, retrieval, agents, evaluation, models, release, observability and safety, plus an eval-first workflow from intake to incident response.",
+  "author": {
+    "name": "Neal006",
+    "email": "Neal006@users.noreply.github.com",
+    "url": "https://github.com/Neal006"
+  },
+  "homepage": "https://github.com/Neal006/ai-systems-engineer-skills",
+  "supportUrl": "https://github.com/Neal006/ai-systems-engineer-skills/issues",
+  "documentationUrl": "https://github.com/Neal006/ai-systems-engineer-skills/blob/main/docs/DESIGN.md",
+  "privacyPolicyUrl": "https://github.com/Neal006/ai-systems-engineer-skills/blob/main/PRIVACY.md",
+  "license": "MIT",
+  "repository": "https://github.com/Neal006/ai-systems-engineer-skills",
+  "keywords": [
+    "claude-code",
+    "claude-skill",
+    "ai-engineering",
+    "llm",
+    "rag",
+    "agents",
+    "mcp",
+    "evals",
+    "llmops",
+    "observability",
+    "ai-security",
+    "guardrails",
+    "inference"
+  ],
+  "skills": "./skills/",
+  "commands": {
+    "intake": {
+      "source": "./commands/intake.md"
+    },
+    "scope:create": {
+      "source": "./commands/scope/create.md"
+    },
+    "design:create": {
+      "source": "./commands/design/create.md"
+    },
+    "eval:create": {
+      "source": "./commands/eval/create.md"
+    },
+    "build:execute": {
+      "source": "./commands/build/execute.md"
+    },
+    "review:run": {
+      "source": "./commands/review/run.md"
+    },
+    "review:redteam": {
+      "source": "./commands/review/redteam.md"
+    },
+    "ship:check": {
+      "source": "./commands/ship/check.md"
+    },
+    "operate:incident": {
+      "source": "./commands/operate/incident.md"
+    }
+  }
+}

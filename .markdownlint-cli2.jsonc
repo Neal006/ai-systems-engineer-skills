@@ -1,0 +1,15 @@
+// markdownlint-cli2 settings for the docs. Off: MD013 (line length) and the rules that the
+// Markdown in skills, references and docs uses on purpose (tables, inline HTML, bold labels).
+{
+  "config": {
+    "MD013": false,
+    "MD022": false,
+    "MD029": false,
+    "MD031": false,
+    "MD032": false,
+    "MD033": false,
+    "MD036": false,
+    "MD040": false,
+    "MD041": false
+  }
+}

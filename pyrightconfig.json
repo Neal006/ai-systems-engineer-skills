@@ -1,0 +1,8 @@
+{
+    "include": ["plugin/runtime"],
+    "pythonVersion": "3.10",
+    "typeCheckingMode": "basic",
+    "reportMissingImports": "warning",
+    "reportOptionalMemberAccess": "warning",
+    "reportOptionalSubscript": "warning"
+}

@@ -1,0 +1,24 @@
+command: "review:redteam"
+phase: review
+path: plugin/commands/review/redteam.md
+description: docs/workflow/review-redteam.md
+inputs:
+  - name: change-id
+    type: string
+    required: true
+    description: Change id with a design
+  - name: target
+    type: string
+    required: false
+    description: Name of the local, test or sandbox target to attack. Without it, only the attack cases are written.
+outputs:
+  - name: redteam-report
+    type: report
+    path: ai/changes/<id>/review/redteam-report.md
+    description: Threat model, attack results by case, findings with severity and regression cases added
+requires: []
+status: existing
+argument-hint: "<change-id> [target]"
+repeat: true
+unattended: true
+adapter-operations: []

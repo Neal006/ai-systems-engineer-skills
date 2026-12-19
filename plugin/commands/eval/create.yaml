@@ -1,0 +1,28 @@
+command: "eval:create"
+phase: eval
+path: plugin/commands/eval/create.md
+description: docs/workflow/eval-create.md
+inputs:
+  - name: change-id
+    type: string
+    required: true
+    description: Change id with an approved brief and design
+outputs:
+  - name: eval-plan
+    type: document
+    path: ai/changes/<id>/eval-plan.md
+    description: Eval plan with criteria, dataset, baselines, judges, comparison method and gates
+  - name: eval-files
+    type: directory
+    path: evals/<feature>/
+    description: Cases, graders and gates written before the build
+  - name: baseline-result
+    type: file
+    path: ai/changes/<id>/results/baseline.json
+    description: Measured baseline with metrics, intervals, slices and versions
+requires: []
+status: existing
+argument-hint: "<change-id>"
+repeat: true
+unattended: true
+adapter-operations: []

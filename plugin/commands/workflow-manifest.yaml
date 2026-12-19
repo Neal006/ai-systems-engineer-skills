@@ -1,0 +1,128 @@
+version: "1.0"
+
+phases:
+  intake:
+    description: docs/workflow/intake-phase.md
+    depends_on: []
+    run_once: true
+    external_skills:
+      - skill: ai-systems-architect       # reads the system against the pattern ladder
+        role: companion
+      - skill: ai-security-engineer       # safety area of the intake
+        role: companion
+    commands:
+      - command: "intake"
+        definition: plugin/commands/intake.yaml
+
+  scope:
+    description: docs/workflow/scope-phase.md
+    depends_on:
+      - phase: intake
+        strength: recommended
+    external_skills:
+      - skill: ai-feature-scoper          # brief, baseline, risk tier
+        role: companion
+      - skill: ai-claims-auditor          # challenge pass on the brief
+        role: companion
+      - skill: guardrails-governance-engineer
+        role: companion
+    commands:
+      - command: "scope:create"
+        definition: plugin/commands/scope/create.yaml
+
+  design:
+    description: docs/workflow/design-phase.md
+    depends_on:
+      - phase: scope
+        strength: required
+    external_skills:
+      - skill: ai-systems-architect
+        role: companion
+      - skill: rag-systems-engineer       # when retrieval is part of the pattern
+        role: companion
+      - skill: agent-systems-architect    # when an agent loop is part of the pattern
+        role: companion
+      - skill: ai-security-engineer       # threat pass
+        role: companion
+    commands:
+      - command: "design:create"
+        definition: plugin/commands/design/create.yaml
+
+  eval:
+    description: docs/workflow/eval-phase.md
+    depends_on:
+      - phase: design
+        strength: required
+    external_skills:
+      - skill: eval-engineer
+        role: companion
+      - skill: ai-data-engineer
+        role: companion
+    commands:
+      - command: "eval:create"
+        definition: plugin/commands/eval/create.yaml
+
+  # build runs one change at a time, attended or unattended
+  build:
+    description: docs/workflow/build-phase.md
+    depends_on:
+      - phase: eval
+        strength: required
+    external_skills:
+      - skill: prompt-context-engineer
+        role: companion
+      - skill: llm-gateway-engineer
+        role: companion
+      - skill: tool-and-mcp-engineer
+        role: companion
+      - skill: agent-harness-engineer
+        role: companion
+    commands:
+      - command: "build:execute"
+        definition: plugin/commands/build/execute.yaml
+
+  review:
+    description: docs/workflow/review-phase.md
+    depends_on:
+      - phase: build
+        strength: required
+    external_skills:
+      - skill: eval-engineer
+        role: companion
+      - skill: ai-security-engineer       # review:redteam
+        role: companion
+      - skill: ai-release-engineer
+        role: companion
+    commands:
+      - command: "review:run"
+        definition: plugin/commands/review/run.yaml
+      - command: "review:redteam"
+        definition: plugin/commands/review/redteam.yaml
+
+  ship:
+    description: docs/workflow/ship-phase.md
+    depends_on:
+      - phase: review
+        strength: required
+    external_skills:
+      - skill: ai-release-engineer
+        role: companion
+      - skill: guardrails-governance-engineer
+        role: companion
+    commands:
+      - command: "ship:check"
+        definition: plugin/commands/ship/check.yaml
+
+  operate:
+    description: docs/workflow/operate-phase.md
+    depends_on:
+      - phase: ship
+        strength: recommended
+    external_skills:
+      - skill: ai-failure-debugger
+        role: companion
+      - skill: ai-observability-engineer
+        role: companion
+    commands:
+      - command: "operate:incident"
+        definition: plugin/commands/operate/incident.yaml

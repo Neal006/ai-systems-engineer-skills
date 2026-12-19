@@ -1,0 +1,28 @@
+command: "operate:incident"
+phase: operate
+path: plugin/commands/operate/incident.md
+description: docs/workflow/operate-incident.md
+inputs:
+  - name: incident
+    type: string
+    required: true
+    description: Short description of the incident, or a trace id to start from
+outputs:
+  - name: analysis
+    type: report
+    path: ai/incidents/<id>/analysis.md
+    description: First wrong step per failure, ranked causes and the changes between last good and first bad release
+  - name: postmortem
+    type: document
+    path: ai/incidents/<id>/postmortem.md
+    description: Blameless postmortem draft with actions
+  - name: regression-cases
+    type: file
+    path: ai/incidents/<id>/regression-cases.jsonl
+    description: Regression cases for confirmed failures
+requires: []
+status: existing
+argument-hint: "<description or trace id>"
+repeat: true
+unattended: true
+adapter-operations: []

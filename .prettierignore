@@ -1,0 +1,12 @@
+plugin/skills/
+plugin/references/
+docs/
+examples/
+evals/
+*.md
+site/dist/
+site/.astro/
+site/node_modules/
+site/package-lock.json
+site/src/content/docs/
+!site/src/content/docs/index.mdx

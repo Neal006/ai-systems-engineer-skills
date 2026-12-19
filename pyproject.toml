@@ -1,0 +1,90 @@
+# skill-linter configuration (https://pypi.org/project/skill-linter/).
+# `make validate` runs `skill-linter release` and `skill-linter stamp --check`.
+
+[project]
+name = "ai-systems-engineer-skills"
+version = "0.1.0"
+description = "Claude Code plugin: skills, agents and workflow commands for AI Systems Engineers"
+requires-python = ">=3.10"
+
+[tool.skill-linter]
+skills_dir = "plugin/skills"
+commands_dir = "plugin/commands"
+manifest = "plugin/commands/workflow-manifest.yaml"
+workflow_glob = "**/*.md"
+index_files = ["SKILLS_GUIDE.md"]
+plugin_root = "plugin"
+domains = [
+  { id = "architecture", label = "Architecture" },
+  { id = "workflow", label = "Workflow Skills" },
+  { id = "llm-apps", label = "LLM Applications" },
+  { id = "retrieval", label = "Retrieval & Knowledge" },
+  { id = "agents", label = "Agentic Systems" },
+  { id = "evaluation", label = "Evaluation & Data" },
+  { id = "models", label = "Models & Serving" },
+  { id = "platform", label = "Release & Platform" },
+  { id = "observability", label = "Observability" },
+  { id = "safety", label = "Security, Safety & Governance" },
+]
+
+[tool.skill-linter.allowed_values]
+role = ["specialist", "expert", "architect", "engineer"]
+scope = ["implementation", "review", "design", "system-design", "analysis", "testing", "infrastructure", "optimization", "architecture"]
+output-format = ["code", "document", "report", "architecture", "analysis", "manifests", "specification", "schema", "analysis-and-code"]
+phases = ["intake", "scope", "design", "eval", "build", "review", "ship", "operate"]
+requires = []
+input-types = ["string", "url", "list[url]", "list[string]", "flag", "file[]"]
+output-types = ["url", "document", "tickets", "report", "file", "directory"]
+
+[tool.skill-linter.policy]
+section_order = ["Role Definition", "When to Use This Skill", "Core Workflow", "Reference Guide", "Constraints", "Output Templates", "Knowledge Reference", "Related Skills"]
+workflow_steps = [5, 5]
+body_lines = [60, 100]
+reference_lines = [80, 600]
+license = "MIT"
+reciprocal_related_skills = true
+resolve_relative_paths = true
+
+[tool.skill-linter.changelog]
+since = "0.1.0"
+
+[tool.skill-linter.severity]
+section-order = "warning"
+workflow-step-count = "warning"
+body-line-count = "warning"
+related-skills-reciprocal = "warning"
+plugin-icon = "off"
+
+# Counts and versions that appear in more than one file; `skill-linter stamp` rewrites them from the tree
+[[tool.skill-linter.stamp.files]]
+path = "README.md"
+patterns = [
+  { key = "version", regex = 'version-([\d.]+)-blue\.svg' },
+  { key = "skillCount", regex = 'desc=(\d+)%20Skills' },
+  { key = "workflowCount", regex = '%E2%80%A2%20(\d+)%20Workflows' },
+]
+[[tool.skill-linter.stamp.files]]
+path = "assets/social-preview.html"
+[[tool.skill-linter.stamp.files]]
+path = "plugin/.claude-plugin/plugin.json"
+json = { "/version" = "version" }
+patterns = [{ key = "skillCount", regex = '(\d+) skills across' }]
+[[tool.skill-linter.stamp.files]]
+path = ".claude-plugin/marketplace.json"
+json = { "/metadata/version" = "version", "/plugins/0/version" = "version" }
+patterns = [
+  { key = "skillCount", regex = '(\d+) skills, ' },
+  { key = "workflowCount", regex = '(\d+) workflow commands' },
+]
+[[tool.skill-linter.stamp.files]]
+path = "site/src/content/docs/index.mdx"
+patterns = [
+  { key = "skillCount", regex = 'title="(\d+) Skills"' },
+  { key = "workflowCount", regex = 'title="(\d+) Workflows"' },
+  { key = "referenceFileCount", regex = 'title="(\d+) References"' },
+  { key = "skillCount", regex = 'description: (\d+) skills for Claude Code' },
+  { key = "workflowCount", regex = 'plus a workflow of (\d+) commands' },
+]
+[[tool.skill-linter.stamp.files]]
+path = "site/astro.config.mjs"
+patterns = [{ key = "skillCount", regex = "'(\\d+) skills for Claude Code" }]

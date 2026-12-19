@@ -1,0 +1,20 @@
+command: "review:run"
+phase: review
+path: plugin/commands/review/run.md
+description: docs/workflow/review-run.md
+inputs:
+  - name: change-id
+    type: string
+    required: true
+    description: Change id with a build log and candidate results
+outputs:
+  - name: review-report
+    type: report
+    path: ai/changes/<id>/review/report.md
+    description: Findings by severity, anchor scores with status, claim verification and the overall result
+requires: []
+status: existing
+argument-hint: "<change-id>"
+repeat: true
+unattended: true
+adapter-operations: []

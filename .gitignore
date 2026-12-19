@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.zip
+.DS_Store
+
+# Docs site (generated or installed on build)
+site/node_modules/
+site/dist/
+site/.astro/
+site/src/content/docs/docs/
+site/src/content/docs/workflow/
+site/src/content/docs/skills/
+site/src/content/docs/project/

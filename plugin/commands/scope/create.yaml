@@ -1,0 +1,20 @@
+command: "scope:create"
+phase: scope
+path: plugin/commands/scope/create.md
+description: docs/workflow/scope-create.md
+inputs:
+  - name: request
+    type: string
+    required: true
+    description: The AI feature idea or change request to scope
+outputs:
+  - name: brief
+    type: document
+    path: ai/changes/<id>/brief.md
+    description: Brief with success measures, non-AI baseline, risk tier, assumptions and a go, no-go or pilot decision
+requires: []
+status: existing
+argument-hint: "<idea or change description>"
+repeat: true
+unattended: false
+adapter-operations: []
